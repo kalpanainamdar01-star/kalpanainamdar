@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /raw/
+Disallow: /admin/
+
+Sitemap: https://kalpanainamdar.com/sitemap.xml

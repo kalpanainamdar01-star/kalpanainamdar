@@ -1,0 +1,28 @@
+# Admin folder — overrides the root CSP so the rich-text editor (CKEditor CDN)
+# can load, while keeping the rest of the site's strict policy.
+<IfModule mod_headers.c>
+  Header always unset Content-Security-Policy
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdn.ckeditor.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.ckeditor.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.ckeditor.com https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+# ============================================================
+# SERVER-LEVEL LOGIN (asks email + password BEFORE the page loads)
+# ============================================================
+# EASIEST (recommended): Hostinger hPanel -> Files -> "Password Protect
+# Directories" -> pick /admin -> set a username (your email) + password.
+# Hostinger creates the .htpasswd and wires it up for you automatically.
+#
+# MANUAL alternative — uncomment the 4 lines below AFTER you:
+#   1) create a .htpasswd file (use an htpasswd generator or Hostinger),
+#   2) put the FULL server path to it in AuthUserFile
+#      (find it in hPanel File Manager, e.g. /home/uXXXX/domains/
+#       theglobalpeacemovement.com/public_html/admin/.htpasswd).
+#
+#   AuthType Basic
+#   AuthName "Admin — enter email and password"
+#   AuthUserFile "/home/uXXXX/domains/theglobalpeacemovement.com/public_html/admin/.htpasswd"
+#   Require valid-user
+#
+# With this on, the browser shows an email/password popup for the whole
+# /admin folder before any admin page (even login.html) loads.
